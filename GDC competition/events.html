@@ -130,8 +130,8 @@
       </div>
       
       <div class="carousel-controls ms-5">
-        <button onclick="prevSlide()">Prev</button>
-        <button onclick="nextSlide()">Next</button>
+        <button onclick="prevSlide()" aria-label="Previous event"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <button onclick="nextSlide()" aria-label="Next event"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </div>
       </div>
       <div class="description" id="event-description">
@@ -162,9 +162,12 @@
           images.forEach((img, i) => {
             img.classList.toggle('active', i === index);
           });
-          const desc = descriptions[index];
+          // Fix: Use modulo to cycle descriptions if fewer than images
+          const desc = descriptions[index % descriptions.length];
           const descDiv = document.getElementById('event-description');
-          descDiv.innerHTML = `<h2>${desc.title}</h2><p>${desc.text}</p>`;
+          if (desc) {
+            descDiv.innerHTML = `<h2>${desc.title}</h2><p>${desc.text}</p>`;
+          }
         }
       
         function prevSlide() {
@@ -176,6 +179,12 @@
           currentIndex = (currentIndex + 1) % images.length;
           showSlide(currentIndex);
         }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') prevSlide();
+          if (e.key === 'ArrowRight') nextSlide();
+        });
       </script>
       
       
