@@ -130,11 +130,11 @@
       </div>
       
       <div class="carousel-controls ms-5">
-        <button onclick="prevSlide()">Prev</button>
-        <button onclick="nextSlide()">Next</button>
+        <button onclick="prevSlide()" aria-label="Previous slide" title="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <button onclick="nextSlide()" aria-label="Next slide" title="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </div>
       </div>
-      <div class="description" id="event-description">
+      <div class="description" id="event-description" aria-live="polite" aria-atomic="true">
         <h2>Engineer's Day</h2>
         <p>Engineer's day organized by Google Devoloper's Group GNI</p>
       </div>
@@ -162,7 +162,7 @@
           images.forEach((img, i) => {
             img.classList.toggle('active', i === index);
           });
-          const desc = descriptions[index];
+          const desc = descriptions[index % descriptions.length];
           const descDiv = document.getElementById('event-description');
           descDiv.innerHTML = `<h2>${desc.title}</h2><p>${desc.text}</p>`;
         }
